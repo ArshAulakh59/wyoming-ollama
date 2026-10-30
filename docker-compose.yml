@@ -1,0 +1,16 @@
+services:
+  wyoming-ollama-tts:
+    build: .
+    image: wyoming-ollama-tts:latest
+    container_name: wyoming-ollama-tts
+    restart: unless-stopped
+    ports:
+      - "11500:11500"
+    environment:
+      # Point this at your Ollama instance (host.docker.internal works on
+      # Docker Desktop; use the host IP or service name on Linux).
+      OLLAMA_URL: http://host.docker.internal:11434
+      OLLAMA_TTS_MODEL: phonon:40m-de
+      OLLAMA_TTS_VOICE: default
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
