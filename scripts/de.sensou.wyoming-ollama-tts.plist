@@ -4,21 +4,31 @@
 <dict>
   <key>Label</key>
   <string>de.sensou.wyoming-ollama-tts</string>
+  <!-- Must live outside TCC-protected folders such as ~/Documents or
+       ~/Desktop: a LaunchAgent cannot read those without a GUI consent
+       prompt and would hang on start. -->
   <key>ProgramArguments</key>
   <array>
-    <string>/Users/server/Documents/Services/ollama-wyoming/.venv/bin/wyoming-ollama-tts</string>
+    <string>/Users/server/Services/wyoming-ollama-tts/.venv/bin/wyoming-ollama-tts</string>
     <string>--uri</string>
     <string>tcp://0.0.0.0:11500</string>
     <string>--model</string>
     <string>phonon:40m-de</string>
   </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/server/Services/wyoming-ollama-tts</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>OLLAMA_URL</key>
+    <string>http://127.0.0.1:11434</string>
+  </dict>
   <key>RunAtLoad</key>
   <true/>
   <key>KeepAlive</key>
   <true/>
   <key>StandardOutPath</key>
-  <string>/tmp/wyoming-ollama-tts.log</string>
+  <string>/Users/server/Services/wyoming-ollama-tts/service.log</string>
   <key>StandardErrorPath</key>
-  <string>/tmp/wyoming-ollama-tts.log</string>
+  <string>/Users/server/Services/wyoming-ollama-tts/service.log</string>
 </dict>
 </plist>

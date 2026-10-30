@@ -45,15 +45,41 @@ docker compose up -d --build
 Adjust `OLLAMA_URL` in `docker-compose.yml` if Ollama does not run on the Docker
 host (`host.docker.internal` works on Docker Desktop, `host-gateway` on Linux).
 
-### macOS: keep it running
+### macOS: run it as a service
+
+`launchd` cannot read TCC-protected folders such as `~/Documents` or `~/Desktop`
+without a GUI consent prompt - an agent whose interpreter lives there hangs on
+start. So install the runtime outside of those folders, independently of the
+git checkout:
 
 ```bash
+uv venv /Users/you/Services/wyoming-ollama-tts/.venv
+uv pip install --python /Users/you/Services/wyoming-ollama-tts/.venv/bin/python .
+
 cp scripts/de.sensou.wyoming-ollama-tts.plist ~/Library/LaunchAgents/
+launchctl enable gui/$(id -u)/de.sensou.wyoming-ollama-tts
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/de.sensou.wyoming-ollama-tts.plist
 ```
 
-(`launchctl bootout gui/$(id -u)/de.sensou.wyoming-ollama-tts` stops it again;
-the plist contains absolute paths, adjust them if you move the checkout.)
+The plist holds absolute paths - adjust them to your install location. It logs
+to `<install dir>/service.log`, restarts on crashes (`KeepAlive`) and starts at
+login (`RunAtLoad`). To stop it:
+
+```bash
+launchctl bootout gui/$(id -u)/de.sensou.wyoming-ollama-tts
+launchctl disable gui/$(id -u)/de.sensou.wyoming-ollama-tts   # also at login
+```
+
+The same two commands disable another Wyoming TTS service that would otherwise
+compete for Home Assistant's attention, e.g.
+`launchctl bootout gui/$(id -u)/com.openhoster.wyoming-macos-tts`.
+
+After upgrading the checkout, reinstall into the runtime venv and restart:
+
+```bash
+uv pip install --python /Users/you/Services/wyoming-ollama-tts/.venv/bin/python .
+launchctl kickstart -k gui/$(id -u)/de.sensou.wyoming-ollama-tts
+```
 
 ## Add it to Home Assistant
 
