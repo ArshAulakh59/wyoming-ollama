@@ -19,8 +19,8 @@ from wyoming.tts import (
     SynthesizeStopped,
 )
 
-from .ollama import CHANNELS, SAMPLE_RATE, SAMPLE_WIDTH, OllamaError, OllamaTtsClient
-from .text import chunk_text, merge_pieces, split_sentences
+from ..ollama import CHANNELS, SAMPLE_WIDTH, OllamaError, OllamaSpeechClient
+from ..text import chunk_text, merge_pieces, split_sentences
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -32,7 +32,7 @@ class OllamaTtsEventHandler(AsyncEventHandler):
         self,
         wyoming_info: Info,
         cli_args: argparse.Namespace,
-        client: OllamaTtsClient,
+        client: OllamaSpeechClient,
         *args,
         **kwargs,
     ) -> None:

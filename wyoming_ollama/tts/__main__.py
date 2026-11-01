@@ -10,9 +10,9 @@ from typing import List
 from wyoming.info import Attribution, Info, TtsProgram, TtsVoice
 from wyoming.server import AsyncServer
 
-from . import __version__
+from .. import __version__
 from .handler import OllamaTtsEventHandler
-from .ollama import SAMPLE_RATE, OllamaTtsClient
+from ..ollama import SAMPLE_RATE, OllamaSpeechClient
 
 _LOGGER = logging.getLogger(__name__)
 
@@ -158,7 +158,7 @@ async def main() -> None:
         format="%(asctime)s %(levelname)s %(name)s: %(message)s",
     )
 
-    client = OllamaTtsClient(
+    client = OllamaSpeechClient(
         url=args.ollama_url,
         model=args.model,
         api_key=args.api_key,

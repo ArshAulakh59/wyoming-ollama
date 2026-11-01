@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key>
+  <string>de.sensou.wyoming-ollama-stt</string>
+  <!-- The runtime must live outside TCC-protected folders such as ~/Documents
+       or ~/Desktop: a LaunchAgent cannot read those without a GUI consent
+       prompt and would hang during interpreter startup. -->
+  <key>ProgramArguments</key>
+  <array>
+    <string>/Users/server/Services/wyoming-ollama/.venv/bin/wyoming-ollama-stt</string>
+    <string>--uri</string>
+    <string>tcp://0.0.0.0:11501</string>
+    <string>--model</string>
+    <string>lfm3-audio</string>
+  </array>
+  <key>WorkingDirectory</key>
+  <string>/Users/server/Services/wyoming-ollama</string>
+  <key>EnvironmentVariables</key>
+  <dict>
+    <key>OLLAMA_URL</key>
+    <string>http://127.0.0.1:11434</string>
+  </dict>
+  <key>RunAtLoad</key>
+  <true/>
+  <key>KeepAlive</key>
+  <true/>
+  <key>StandardOutPath</key>
+  <string>/Users/server/Services/wyoming-ollama/stt.log</string>
+  <key>StandardErrorPath</key>
+  <string>/Users/server/Services/wyoming-ollama/stt.log</string>
+</dict>
+</plist>

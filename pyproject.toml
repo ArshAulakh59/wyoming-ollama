@@ -3,17 +3,18 @@ requires = ["setuptools>=68"]
 build-backend = "setuptools.build_meta"
 
 [project]
-name = "wyoming-ollama-tts"
+name = "wyoming-ollama"
 version = "1.0.0"
-description = "Wyoming protocol server for Ollama text-to-speech (Home Assistant TTS)"
+description = "Wyoming protocol servers for Ollama speech synthesis and recognition (Home Assistant TTS/STT)"
 readme = "README.md"
 requires-python = ">=3.11"
 license = { text = "MIT" }
 authors = [{ name = "Daniel Wyschka" }]
-keywords = ["wyoming", "ollama", "tts", "home-assistant", "phonon"]
+keywords = ["wyoming", "ollama", "tts", "stt", "home-assistant", "phonon", "lfm3-audio"]
 classifiers = [
   "Programming Language :: Python :: 3",
   "Topic :: Multimedia :: Sound/Audio :: Speech",
+  "Framework :: AsyncIO",
 ]
 dependencies = [
   "wyoming>=1.10.0",
@@ -24,13 +25,14 @@ dependencies = [
 dev = ["pytest>=8", "pytest-asyncio>=0.23"]
 
 [project.scripts]
-wyoming-ollama-tts = "wyoming_ollama_tts.__main__:run"
+wyoming-ollama-tts = "wyoming_ollama.tts.__main__:run"
+wyoming-ollama-stt = "wyoming_ollama.stt.__main__:run"
 
 [project.urls]
 Homepage = "https://github.com/dwyschka/wyoming-ollama"
 
 [tool.setuptools]
-packages = ["wyoming_ollama_tts"]
+packages = ["wyoming_ollama", "wyoming_ollama.tts", "wyoming_ollama.stt"]
 
 [tool.pytest.ini_options]
 asyncio_mode = "auto"

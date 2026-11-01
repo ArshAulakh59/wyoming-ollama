@@ -16,8 +16,8 @@ from wyoming.tts import (
     SynthesizeVoice,
 )
 
-from wyoming_ollama_tts.handler import OllamaTtsEventHandler
-from wyoming_ollama_tts.ollama import OllamaError
+from wyoming_ollama.tts.handler import OllamaTtsEventHandler
+from wyoming_ollama.ollama import OllamaError
 
 VOICES = ["default", "Annika", "Anton"]
 
@@ -45,15 +45,16 @@ class RecordingHandler(OllamaTtsEventHandler):
     """Collects written events instead of sending them over a socket."""
 
     def __init__(self, client: FakeClient, **kwargs) -> None:
-        args = argparse.Namespace(
-            model="phonon:40m-de",
-            voice="default",
-            voices=list(VOICES),
-            max_chars=100,
-            sample_rate=24000,
-            no_streaming=False,
-            **kwargs,
-        )
+        options = {
+            "model": "phonon:40m-de",
+            "voice": "default",
+            "voices": list(VOICES),
+            "max_chars": 100,
+            "sample_rate": 24000,
+            "no_streaming": False,
+        }
+        options.update(kwargs)
+        args = argparse.Namespace(**options)
         info = Info(
             tts=[
                 TtsProgram(

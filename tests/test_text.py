@@ -1,6 +1,6 @@
 """Tests for splitting text into synthesis requests."""
 
-from wyoming_ollama_tts.text import chunk_text, merge_pieces, split_sentences, wrap_long
+from wyoming_ollama.text import chunk_text, merge_pieces, split_sentences, wrap_long
 
 
 def test_split_sentences_keeps_incomplete_remainder():

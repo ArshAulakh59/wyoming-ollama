@@ -1,16 +1,33 @@
+# Two services from one image: speech synthesis and speech recognition.
+x-common: &common
+  build: .
+  image: wyoming-ollama:latest
+  restart: unless-stopped
+  environment:
+    # Point this at your Ollama instance (host.docker.internal works on
+    # Docker Desktop; use the host IP or service name on Linux).
+    OLLAMA_URL: http://host.docker.internal:11434
+  extra_hosts:
+    - "host.docker.internal:host-gateway"
+
 services:
-  wyoming-ollama-tts:
-    build: .
-    image: wyoming-ollama-tts:latest
+  tts:
+    <<: *common
     container_name: wyoming-ollama-tts
-    restart: unless-stopped
+    entrypoint: ["wyoming-ollama-tts"]
     ports:
       - "11500:11500"
     environment:
-      # Point this at your Ollama instance (host.docker.internal works on
-      # Docker Desktop; use the host IP or service name on Linux).
       OLLAMA_URL: http://host.docker.internal:11434
       OLLAMA_TTS_MODEL: phonon:40m-de
       OLLAMA_TTS_VOICE: default
-    extra_hosts:
-      - "host.docker.internal:host-gateway"
+
+  stt:
+    <<: *common
+    container_name: wyoming-ollama-stt
+    entrypoint: ["wyoming-ollama-stt"]
+    ports:
+      - "11501:11501"
+    environment:
+      OLLAMA_URL: http://host.docker.internal:11434
+      OLLAMA_STT_MODEL: lfm3-audio
