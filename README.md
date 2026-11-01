@@ -171,6 +171,47 @@ works too - Phonon is just much smaller and faster for synthesis.
 
 List a model's voices yourself with `ollama show phonon:40m-de`.
 
+### Which model for recognition?
+
+Every Ollama model with the `audio` capability can be used with `--model`, but
+only some actually transcribe:
+
+| Model | Size | Verdict |
+| --- | --- | --- |
+| `lfm3-audio:2b` | 1.7-4.2 GB | Default. 18 languages, dedicated audio model |
+| `lfm3-omni:2b` | 2.0-2.4 GB | Same 18 speech languages, plus image/video understanding |
+| `gemma4:e2b` / `e4b` | 4.6-9.5 GB | Takes audio, but transcription is not an advertised task |
+| `nemotron3:33b` | 21-28 GB | Transcribes, far too heavy for a voice pipeline |
+| `d1-omni` | 0.85 GB | Classifies utterances, does **not** transcribe |
+
+`lfm3-audio` also ships quantizations that trade size for quality:
+`2b-q4_K_M` (1.7 GB), `2b-nvfp4` (2.1 GB, what `latest` resolves to),
+`2b-q8_0` (2.4 GB), `2b-mxfp8` (2.7 GB), `2b-bf16` (4.0 GB) and
+`2b-mlx-bf16` (4.2 GB, Apple silicon).
+
+Measure instead of guessing - `compare_models.py` runs the same recordings
+through several models and reports time and word error rate:
+
+```bash
+mkdir samples
+.venv/bin/python scripts/say.py "Schalte das Licht im Wohnzimmer ein." -o samples/s1.wav
+printf 's1: Schalte das Licht im Wohnzimmer ein\n' > samples/expected.txt
+
+.venv/bin/python scripts/compare_models.py samples/*.wav \
+    --models lfm3-audio,lfm3-omni --language de --expect samples/expected.txt
+```
+
+```
+=== lfm3-audio ===
+  s1                         0.27s  WER  0.0%  Schalte das Licht im Wohnzimmer ein.
+  total 1.57s for 11.92s of audio (7.6x realtime), median 0.37s, mean WER 3.1%
+```
+
+Models that are not installed are reported, never pulled. Note that synthesized
+samples are clean audio: numbers come back as digits ("21" for "einundzwanzig"),
+which counts as an error here but is not one. Real microphone recordings with
+room noise are the honest benchmark.
+
 ## Test without Home Assistant
 
 ```bash
