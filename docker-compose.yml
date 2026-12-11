@@ -19,7 +19,7 @@ services:
       - "11500:11500"
     environment:
       OLLAMA_URL: http://host.docker.internal:11434
-      OLLAMA_TTS_MODEL: phonon:40m-de
+      OLLAMA_TTS_MODEL: lfm3-omni:latest #phonon:40m-de
       OLLAMA_TTS_VOICE: default
 
   stt:
@@ -30,4 +30,4 @@ services:
       - "11501:11501"
     environment:
       OLLAMA_URL: http://host.docker.internal:11434
-      OLLAMA_STT_MODEL: lfm3-audio
+      OLLAMA_STT_MODEL: lfm3-omni:latest #lfm3-audio
